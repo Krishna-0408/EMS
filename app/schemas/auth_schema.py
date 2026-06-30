@@ -64,3 +64,36 @@ class ResetPassword(BaseModel):
     otp: str
 
     new_password: str = Field(..., min_length=6)
+
+# -----------------------------
+# Login Response
+# -----------------------------
+class TokenResponse(BaseModel):
+
+    access_token: str
+
+    token_type: str = "Bearer"
+
+    role: str
+
+    full_name: str
+
+# -----------------------------
+# Profile Response
+# -----------------------------
+class ProfileResponse(BaseModel):
+    id: int
+    full_name: str
+    email: EmailStr
+    role: str
+    is_active: bool
+
+    class Config:
+        from_attributes = True
+
+
+# -----------------------------
+# Update Profile
+# -----------------------------
+class UpdateProfile(BaseModel):
+    full_name: str | None = None
