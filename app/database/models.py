@@ -84,6 +84,7 @@ class Employee(Base):
 # OTP Table
 # ==========================
 class OTP(Base):
+
     __tablename__ = "otp"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -94,7 +95,8 @@ class OTP(Base):
 
     expiry_time = Column(DateTime, nullable=False)
 
-
+    is_verified = Column(Boolean, default=False)
+    
 # ==========================
 # Blacklisted Token Table
 # ==========================

@@ -16,6 +16,9 @@ from app.services.profile_service import (
     update_profile
 )
 
+from app.services.profile_service import change_password
+from app.schemas.auth_schema import ChangePassword
+
 router = APIRouter(
     prefix="/profile",
     tags=["Profile"]
@@ -46,5 +49,18 @@ def edit_profile(
     return update_profile(
         current_user,
         profile,
+        db
+    )
+
+@router.put("/change-password")
+def change_password_api(
+    request: ChangePassword,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+
+    return change_password(
+        current_user,
+        request,
         db
     )

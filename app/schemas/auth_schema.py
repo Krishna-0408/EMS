@@ -48,22 +48,17 @@ class ForgotPassword(BaseModel):
 # Verify OTP
 # -----------------------------
 class VerifyOTP(BaseModel):
-
     email: EmailStr
-
-    otp: str
+    otp: str = Field(..., min_length=6, max_length=6)
 
 
 # -----------------------------
 # Reset Password
 # -----------------------------
 class ResetPassword(BaseModel):
-
     email: EmailStr
-
-    otp: str
-
-    new_password: str = Field(..., min_length=6)
+    new_password: str = Field(..., min_length=6, max_length=100)
+    confirm_password: str = Field(..., min_length=6, max_length=100)
 
 # -----------------------------
 # Login Response
@@ -97,3 +92,10 @@ class ProfileResponse(BaseModel):
 # -----------------------------
 class UpdateProfile(BaseModel):
     full_name: str | None = None
+
+from pydantic import BaseModel, Field
+
+class ChangePassword(BaseModel):
+    current_password: str = Field(..., min_length=6)
+    new_password: str = Field(..., min_length=6)
+    confirm_password: str = Field(..., min_length=6)

@@ -6,8 +6,10 @@ from app.utils.password import hash_password
 from app.utils.password import verify_password
 from app.core.security import create_access_token
 from app.database.models import BlacklistedToken
+from fastapi import BackgroundTasks
+from app.core.email import send_welcome_email
 
-def signup_user(user: UserSignup, db: Session):
+def signup_user(user: UserSignup, db: Session, background_tasks: BackgroundTasks):
 
     # Check if email already exists
     existing_user = (
@@ -36,6 +38,12 @@ def signup_user(user: UserSignup, db: Session):
     db.add(new_user)
     db.commit()
     db.refresh(new_user)
+
+    background_tasks.add_task(
+        send_welcome_email,
+        new_user.email,
+        new_user.full_name
+)
 
     return {
         "status": True,
