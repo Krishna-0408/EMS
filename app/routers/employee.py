@@ -47,13 +47,33 @@ def add_employee(
     return result
 
 
-@router.get("/", response_model=list[EmployeeResponse])
-def all_employees(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
-):
-    return get_all_employees(db)
+from typing import Optional
 
+from typing import Optional
+from app.schemas.employee_schema import EmployeePaginationResponse
+
+
+@router.get("/", response_model=EmployeePaginationResponse)
+def all_employees(
+
+    search: Optional[str] = None,
+
+    page: int = 1,
+
+    limit: int = 10,
+
+    db: Session = Depends(get_db),
+
+    current_user: User = Depends(get_current_user)
+
+):
+
+    return get_all_employees(
+        db=db,
+        search=search,
+        page=page,
+        limit=limit
+    )
 
 @router.get("/{employee_id}", response_model=EmployeeResponse)
 def employee_by_id(

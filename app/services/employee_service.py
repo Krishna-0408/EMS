@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 
 from app.database.models import Employee, User, Department
 from app.schemas.employee_schema import EmployeeCreate, EmployeeUpdate
+from sqlalchemy import or_
 
 
 def create_employee(employee: EmployeeCreate, db: Session):
@@ -63,8 +64,45 @@ def create_employee(employee: EmployeeCreate, db: Session):
     }
 
 
-def get_all_employees(db: Session):
-    return db.query(Employee).all()
+
+
+
+def get_all_employees(
+    db: Session,
+    search: str = None,
+    page: int = 1,
+    limit: int = 10
+):
+    query = (
+        db.query(Employee)
+        .join(User, Employee.user_id == User.id)
+    )
+
+    if search:
+        query = query.filter(
+            or_(
+                Employee.employee_code.ilike(f"%{search}%"),
+                Employee.phone.ilike(f"%{search}%"),
+                User.full_name.ilike(f"%{search}%"),
+                User.email.ilike(f"%{search}%")
+            )
+        )
+
+    total_records = query.count()
+
+    employees = (
+        query
+        .offset((page - 1) * limit)
+        .limit(limit)
+        .all()
+    )
+
+    return {
+        "total_records": total_records,
+        "page": page,
+        "limit": limit,
+        "employees": employees
+    }
 
 
 def get_employee(employee_id: int, db: Session):

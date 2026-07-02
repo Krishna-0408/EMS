@@ -44,3 +44,11 @@ class EmployeeResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+from typing import List
+
+class EmployeePaginationResponse(BaseModel):
+    total_records: int
+    page: int
+    limit: int
+    employees: List[EmployeeResponse]
